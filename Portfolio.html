@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Meghana Nimmala | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0b0b0f;
+  --card:#12121a;
+  --accent1:#8a2be2;
+  --accent2:#ff3cac;
+  --text:#ffffff;
+  --muted:#b5b5c3;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:Inter,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  scroll-behavior:smooth;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;width:100%;
+  background:rgba(10,10,15,0.9);
+  backdrop-filter:blur(10px);
+  z-index:999;
+}
+nav ul{
+  display:flex;
+  justify-content:center;
+  gap:26px;
+  padding:16px;
+  list-style:none;
+}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:500;
+}
+nav a:hover{color:#fff}
+
+/* SECTIONS */
+section{padding:120px 8%;min-height:100vh;}
+h1,h2,h3{font-family:Poppins,sans-serif;}
+h2{
+  font-size:2.3rem;
+  margin-bottom:40px;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* HERO */
+#hero{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+#hero h1{font-size:3.3rem;}
+#hero p{margin-top:16px;color:var(--muted);max-width:700px;}
+
+.hero-buttons{margin-top:30px;display:flex;gap:18px;}
+
+.btn{
+  padding:14px 32px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  color:#fff;
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.07);}
+
+/* SOCIAL BUTTONS */
+.socials{
+  display:flex;
+  gap:12px;
+  margin-top:22px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.social-btn{
+  padding:10px 18px;
+  border-radius:30px;
+  background:#1c1c28;
+  color:#fff;
+  text-decoration:none;
+  font-size:.9rem;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 0 15px rgba(138,43,226,.3);
+  transition:.3s;
+}
+.social-btn:hover{
+  transform:translateY(-3px) scale(1.05);
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  box-shadow:0 0 30px var(--accent2);
+}
+
+/* ABOUT */
+#about p{max-width:850px;color:var(--muted);font-size:1.1rem;line-height:1.8;}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:35px;
+  justify-items:center;
+}
+.skill{
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:var(--card);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  box-shadow:0 0 25px rgba(138,43,226,.4);
+  transition:.3s;
+  overflow:hidden;
+  text-align:center;
+  padding:10px;
+}
+.skill:hover{transform:scale(1.08);box-shadow:0 0 40px var(--accent2);}
+.skill svg{position:absolute;width:120px;height:120px;transform:rotate(-90deg);}
+.skill circle{fill:none;stroke-width:8;stroke:#2a2a3a;}
+.skill circle.progress{
+  stroke:var(--accent1);
+  stroke-dasharray:314;
+  stroke-dashoffset:314;
+  transition:1.2s;
+}
+.skill span{
+  font-weight:600;
+  font-size:0.85rem;
+  line-height:1.2;
+  max-width:90px;
+  word-wrap:break-word;
+}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:35px;
+}
+.project{
+  background:var(--card);
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 0 25px rgba(138,43,226,.35);
+  transition:.4s;
+}
+.project:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 45px var(--accent2);
+}
+.project p{color:var(--muted);}
+.badges{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
+.badges span{
+  background:#1f1f2d;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:.75rem;
+}
+
+/* CERTS */
+.certs{display:flex;flex-wrap:wrap;gap:18px;}
+.cert{
+  background:var(--card);
+  padding:18px 24px;
+  border-radius:14px;
+  box-shadow:0 0 20px rgba(138,43,226,.4);
+  transition:.3s;
+}
+.cert:hover{transform:scale(1.08);box-shadow:0 0 35px var(--accent2);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:1s;}
+.reveal.show{opacity:1;transform:none;}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="#hero">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#certs">Certificates</a></li>
+</ul>
+</nav>
+
+<section id="hero" class="reveal">
+<h1>Meghana Nimmala</h1>
+<p>Computer Science Student | Frontend Development & Data Science Enthusiast</p>
+
+<div class="hero-buttons">
+<button class="btn" onclick="document.querySelector('#projects').scrollIntoView()">View Projects</button>
+<button class="btn" onclick="downloadResume()">Download Resume</button>
+</div>
+
+<div class="socials">
+<a class="social-btn" href="https://www.linkedin.com/in/meghana-nimmala" target="_blank">LinkedIn</a>
+<a class="social-btn" href="https://github.com/Meghana06849" target="_blank">GitHub</a>
+</div>
+</section>
+
+<section id="about" class="reveal">
+<h2>About Me</h2>
+<p>
+BTech Computer Science student passionate about building modern, interactive web applications and solving real-world problems using Data Science and Machine Learning.
+</p>
+</section>
+
+<section id="skills" class="reveal">
+<h2>Skills</h2>
+<div class="skills-grid">
+<div class="skill"><svg><circle cx="60" cy="60" r="50"/><circle class="progress" cx="60" cy="60" r="50"/></svg><span>HTML / CSS</span></div>
+<div class="skill"><svg><circle cx="60" cy="60" r="50"/><circle class="progress" cx="60" cy="60" r="50"/></svg><span>JavaScript</span></div>
+<div class="skill"><svg><circle cx="60" cy="60" r="50"/><circle class="progress" cx="60" cy="60" r="50"/></svg><span>React & Tailwind</span></div>
+<div class="skill"><svg><circle cx="60" cy="60" r="50"/><circle class="progress" cx="60" cy="60" r="50"/></svg><span>Python</span></div>
+<div class="skill"><svg><circle cx="60" cy="60" r="50"/><circle class="progress" cx="60" cy="60" r="50"/></svg><span>Data Science</span></div>
+<div class="skill"><svg><circle cx="60" cy="60" r="50"/><circle class="progress" cx="60" cy="60" r="50"/></svg><span>Machine Learning</span></div>
+</div>
+</section>
+
+<!-- ✅ PROJECTS BACK -->
+<section id="projects" class="reveal">
+<h2>Projects</h2>
+<div class="projects">
+<div class="project"><h3>ChatConnect</h3><p>Real-time chat app with Lovers Mode, mini-games, XP system, and mood-based UI.</p><div class="badges"><span>React</span><span>Tailwind</span><span>Socket.IO</span></div></div>
+<div class="project"><h3>Crop Production Predictor</h3><p>ML model predicting crop yield using historical agricultural data.</p><div class="badges"><span>Python</span><span>ML</span></div></div>
+<div class="project"><h3>Mood Matcher</h3><p>Emotion tracking app delivering personalized advice.</p><div class="badges"><span>HTML</span><span>JS</span></div></div>
+<div class="project"><h3>Music Theme Recommender</h3><p>K-NN based system recommending music themes.</p><div class="badges"><span>Python</span><span>KNN</span></div></div>
+</div>
+</section>
+
+<section id="certs" class="reveal">
+<h2>Certificates</h2>
+<div class="certs">
+<div class="cert">SQL (Basic), HackerRank — Jan 2026</div>
+<div class="cert">Software Engineering Job Simulation, JPMorgan Chase & Co. — Jan 2026</div>
+<div class="cert">Azure AI Fundamentals, Microsoft — Sep 2025</div>
+<div class="cert">Career Essentials in Business Analysis, Microsoft & LinkedIn — Nov 2025</div>
+<div class="cert">CCNA: Introduction to Networks — Nov 2024</div>
+<div class="cert">Java (Basic), HackerRank — Apr 2024</div>
+<div class="cert">Python (Basic), HackerRank — Mar 2024</div>
+</div>
+</section>
+
+<script>
+function downloadResume(){
+  window.open("Meghana_Nimmala_Resume.pdf","_blank");
+}
+
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add("show");
+      if(e.target.classList.contains("skill")){
+        e.target.querySelector(".progress").style.strokeDashoffset=60;
+      }
+    }
+  });
+},{threshold:.2});
+
+document.querySelectorAll(".reveal,.skill").forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
